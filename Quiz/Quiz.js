@@ -1,4 +1,4 @@
-function getMonthName(monthNumber) {
+function getMonthName(month) {
   const months = [
     "January",
     "February",
@@ -14,8 +14,6 @@ function getMonthName(monthNumber) {
     "December",
   ];
 
-  let month = Number(monthNumber);
-
   if (Number.isInteger(month) && month >= 1 && month <= 12) {
     return months[month - 1];
   } else {
@@ -23,10 +21,10 @@ function getMonthName(monthNumber) {
   }
 }
 
-module.exports = getMonthName;
+console.log(getMonthName(1));
+console.log(getMonthName(12));
+console.log(getMonthName(5));
+console.log(getMonthName(0));
+console.log(getMonthName(13));
 
-if (typeof prompt !== "undefined") {
-  let userInput = prompt("Enter month number 1-12:");
-  let monthName = getMonthName(userInput);
-  console.log(monthName);
-}
+module.exports = getMonthName;
